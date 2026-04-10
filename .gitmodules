@@ -1,0 +1,6 @@
+[submodule "flex_crispr_probe_designer"]
+	path = flex_crispr_probe_designer
+	url = https://github.com/shandley/flex-crispr-probe-designer.git
+[submodule "flex_v2_analysis"]
+	path = flex_v2_analysis
+	url = https://github.com/shandley/flex-v2-analysis.git
