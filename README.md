@@ -85,7 +85,7 @@ flex-crispr design guides.csv --custom-scaffold "AGAGCTATGCTGGAAACAGCATAGC"
 - Probe sequences and protocol constants follow 10X Genomics SAM001062 Rev A. They have not been independently verified in a wet-lab experiment.
 - The Cell Ranger feature reference pattern for the **preferred scaffold** has been verified against 10X's public K562 Flex CRISPR dataset. The A>T substitution and custom scaffold patterns follow the same construction but have not been checked against real data.
 - Spike-in pool volumes are taken directly from the SAM001062 planning table. Verify your IDT stock concentrations match before ordering.
-- Cryptic exon probes: pre-fetched hg38 sequences are available for STMN2 and UNC13A only. HDGFL2, KALRN, and SYT7 have coordinates and references but no sequences -- fetch from UCSC Genome Browser before designing probes for those genes.
+- Cryptic exon probes: pre-fetched hg38 sequences are available for all 5 catalogued genes (STMN2, UNC13A, HDGFL2, KALRN, SYT7). HDGFL2 boundaries are marked MEDIUM confidence.
 
 ---
 
@@ -110,7 +110,7 @@ The pipeline is organized as percent-format Python notebooks (runnable as notebo
 | `01_qc_and_preprocessing.py` | Load Cell Ranger output, filter cells, normalize, compute UMAP | Tested on K562 |
 | `02_guide_assignment.py` | Assign guides to cells using UMI thresholds | Tested on K562 |
 | `03_differential_expression.py` | Differential expression per perturbation with GO enrichment | DE tested; enrichment untested |
-| `04_sceptre_analysis.py` | Export sparse matrices and metadata for SCEPTRE (R) | Data export only; R code is a template |
+| `04_sceptre_analysis.py` | Export data + SCEPTRE (R) association testing | Data export only; R code is a template |
 
 Standalone scripts in `scripts/` provide automated versions of the same workflow.
 
